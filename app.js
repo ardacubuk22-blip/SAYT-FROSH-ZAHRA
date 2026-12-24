@@ -39,7 +39,7 @@ function draw(){
   $(".cartbar").hidden=!n; $(".cartbar").textContent=`دیدن سبد (${fa(n)} قلم)`;
   $(".items").replaceChildren(...[...cart].map(([k,q])=>{ const li=document.createElement("li"), t=document.createElement("span"), x=document.createElement("button");
     t.textContent=`${k} × ${fa(q)}`; x.textContent="حذف"; x.onclick=()=>{cart.delete(k);draw();}; li.append(t,x); return li; }));
-  const msg=["سلام، این سفارش را دارم:", ...[...cart].map(([k,q])=>`• ${k} × ${fa(q)}`), `نام: ${$("#name").value}`, `شهر: ${$("#city").value}`].join("\n");
+  const msg=["سلام چاشنی طلا، این سفارش را دارم:", ...[...cart].map(([k,q])=>`• ${k} × ${fa(q)}`), `نام: ${$("#name").value}`, `شهر: ${$("#city").value}`].join("\n");
   const a=$("#send"); if(PHONE && n) a.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`; else a.removeAttribute("href");
 }
 $("#name").oninput=$("#city").oninput=draw;

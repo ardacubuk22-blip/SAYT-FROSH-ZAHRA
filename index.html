@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ادویه زهرا | خرید ادویه مرغوب با ارسال به سراسر ایران</title>
+<meta name="description" content="فروش ادویه‌جات مرغوب با ارسال به سراسر ایران. ادویه‌ها را انتخاب کنید و سفارش را در واتساپ بفرستید.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">ادویه زهرا</a>
+  <nav><a href="#shop">ادویه‌ها</a><a href="#how">خرید و ارسال</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>عطر غذا از<br>ادویه‌ی خوب شروع می‌شود</h1>
+    <p>ادویه‌ی مرغوب را انتخاب کنید، ما به هر جای ایران می‌فرستیم.</p>
+    <a class="btn" href="#shop">دیدن ادویه‌ها</a>
+    <div class="sacks" aria-hidden="true"><canvas data-c="#b3231b"></canvas><canvas data-c="#e3a008"></canvas><canvas data-c="#6d7a2c"></canvas></div>
+  </section>
+  <section id="shop">
+    <h2>ادویه‌ها</h2>
+    <div class="filters" role="group" aria-label="دسته‌بندی"></div>
+    <ul class="list"></ul>
+  </section>
+  <section id="how">
+    <h2>خرید چطور انجام می‌شود؟</h2>
+    <ol>
+      <li><b>انتخاب کنید.</b> ادویه و وزن دلخواه را به سبد اضافه کنید.</li>
+      <li><b>در واتساپ بفرستید.</b> فهرست سفارش آماده است؛ فقط ارسال را بزنید.</li>
+      <li><b>قیمت و پرداخت.</b> مبلغ و هزینه‌ی ارسال را در گفتگو تأیید می‌کنید.</li>
+      <li><b>تحویل.</b> بسته به نشانی شما در هر شهر ایران فرستاده می‌شود.</li>
+    </ol>
+  </section>
+</main>
+<footer>ادویه زهرا، ارسال به سراسر ایران</footer>
+<button class="cartbar" hidden></button>
+<dialog id="cart">
+  <h2>سبد سفارش</h2>
+  <ul class="items"></ul>
+  <label>نام<input id="name" autocomplete="name"></label>
+  <label>شهر<input id="city" autocomplete="address-level2"></label>
+  <a class="btn" id="send" target="_blank" rel="noopener">ارسال سفارش در واتساپ</a>
+  <p class="note" id="nophone" hidden>شماره‌ی واتساپ فروشگاه هنوز ثبت نشده است.</p>
+  <button class="close">بستن</button>
+</dialog>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

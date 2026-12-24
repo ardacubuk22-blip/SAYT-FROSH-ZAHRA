@@ -1,48 +1,23 @@
 const $ = s => document.querySelector(s);
 const fa = n => n.toLocaleString("fa-IR");
 const UNITS = ["۱۰۰ گرم","۲۵۰ گرم","۵۰۰ گرم"];
+const IMAGES = ["saffron","turmeric","black-pepper","red-pepper","cinnamon","cardamom","black-cumin","sumac","thyme","rice","blend","curry"];
 const cart = new Map();
-
-// کپه‌ی ادویه روی ظرف
-function mound(cv, color, seed) {
-  const w = cv.width = 300, h = cv.height = 220, g = cv.getContext("2d");
-  let s = seed * 9973 + 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
-  const shape = () => { g.beginPath(); g.moveTo(30,170); g.bezierCurveTo(90,150,115,35,150,32); g.bezierCurveTo(188,35,212,150,270,170); g.quadraticCurveTo(150,196,30,170); };
-  g.fillStyle = "#c9b48f"; g.beginPath(); g.ellipse(150,172,142,26,0,0,7); g.fill();
-  g.save(); shape(); g.fillStyle = color; g.fill(); g.clip();
-  const l = g.createLinearGradient(40,0,260,0); l.addColorStop(0,"#0005"); l.addColorStop(.55,"#fff2"); l.addColorStop(1,"#0004");
-  g.fillStyle = l; g.fillRect(0,0,w,h);
-  for (let i=0;i<2600;i++){ g.fillStyle = r()<.5 ? "#ffffff2e" : "#0000003a"; g.fillRect(r()*w, r()*h, 1+r()*2.5, 1+r()*2.5); }
-  g.restore();
-}
-document.querySelectorAll(".sacks canvas").forEach((c,i)=>mound(c,c.dataset.c,i+1));
-
+let category="همه";
+const normalized=s=>s.replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").trim();
+function filter(){const q=normalized($("#search").value);let count=0;document.querySelectorAll(".list li").forEach(li=>{li.hidden=(category!=="همه"&&li.dataset.cat!==category)||!normalized(li.dataset.search).includes(q);if(!li.hidden)count++});$(".empty-results").hidden=count>0}
 const cats = ["همه", ...new Set(PRODUCTS.map(p=>p.cat))];
-cats.forEach((c,i)=>{ const b=document.createElement("button"); b.textContent=c; b.setAttribute("aria-pressed",!i);
-  b.onclick=()=>{ document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-    document.querySelectorAll(".list li").forEach(li=>li.hidden = c!=="همه" && li.dataset.cat!==c); };
-  $(".filters").append(b); });
-
+cats.forEach((c,i)=>{const b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",!i);b.onclick=()=>{category=c;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));filter()};$(".filters").append(b)});
 PRODUCTS.forEach((p,i)=>{
-  const li=document.createElement("li"); li.dataset.cat=p.cat;
-  li.innerHTML=`<canvas aria-hidden="true"></canvas><h3>${p.name}</h3><p>${p.about}</p>
-  <p class="price">${p.price ? (p.unit?"هر گرم ":"هر ۱۰۰ گرم ")+fa(p.price)+" تومان" : "قیمت در واتساپ"}</p>
-  <div class="row"><select aria-label="وزن ${p.name}">${(p.unit||UNITS).map(u=>`<option>${u}</option>`).join("")}</select><button>افزودن</button></div>`;
-  mound(li.querySelector("canvas"), p.color, i+4);
-  const b=li.querySelector("button");
-  b.onclick=()=>{ const k=p.name+"، "+li.querySelector("select").value; cart.set(k,(cart.get(k)||0)+1); b.textContent="اضافه شد"; setTimeout(()=>b.textContent="افزودن",900); draw(); };
-  $(".list").append(li);
+  const li=document.createElement("li");li.dataset.cat=p.cat;li.dataset.search=p.name+" "+p.about+" "+p.cat;
+  const caption=i===9?"نمونه کاربرد غذایی":i===10?"تصویر مرجع ترکیب":"تصویر مرجع";
+  li.innerHTML=`<div class="product-photo"><img src="images/${IMAGES[i]}.webp" alt="${p.name}؛ ${caption}" loading="lazy" width="700" height="700"><span class="product-tag">${p.cat}</span><span class="photo-caption">${caption}</span></div><div class="product-info"><h3>${p.name}</h3><p>${p.about}</p><p class="price">${p.price ? (p.unit?"هر گرم ":"هر ۱۰۰ گرم ")+fa(p.price)+" تومان" : "استعلام قیمت روز"}</p><div class="row"><select aria-label="وزن ${p.name}">${(p.unit||UNITS).map(u=>`<option>${u}</option>`).join("")}</select><button aria-label="افزودن ${p.name}">افزودن</button></div></div>`;
+  const b=li.querySelector("button");b.onclick=()=>{const k=p.name+"، "+li.querySelector("select").value;cart.set(k,(cart.get(k)||0)+1);b.textContent="اضافه شد";clearTimeout(b.timer);b.timer=setTimeout(()=>b.textContent="افزودن",900);draw()};$(".list").append(li)
 });
-
 function draw(){
-  const n=[...cart.values()].reduce((a,b)=>a+b,0);
-  $(".cartbar").hidden=!n; $(".cartbar").textContent=`دیدن سبد (${fa(n)} قلم)`;
-  $(".items").replaceChildren(...[...cart].map(([k,q])=>{ const li=document.createElement("li"), t=document.createElement("span"), x=document.createElement("button");
-    t.textContent=`${k} × ${fa(q)}`; x.textContent="حذف"; x.onclick=()=>{cart.delete(k);draw();}; li.append(t,x); return li; }));
-  const msg=["سلام چاشنی طلا، این سفارش را دارم:", ...[...cart].map(([k,q])=>`• ${k} × ${fa(q)}`), `نام: ${$("#name").value}`, `شهر: ${$("#city").value}`].join("\n");
-  const a=$("#send"); if(PHONE && n) a.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`; else a.removeAttribute("href");
+  const n=[...cart.values()].reduce((a,b)=>a+b,0);$(".cart-count").textContent=fa(n);$(".cartbar").hidden=!n;$(".cartbar").textContent=`دیدن سبد سفارش · ${fa(n)} قلم`;$(".cart-empty").hidden=!!n;
+  $(".items").replaceChildren(...[...cart].map(([k,q])=>{const li=document.createElement("li"),t=document.createElement("span"),controls=document.createElement("div");t.textContent=k;controls.className="quantity";const minus=document.createElement("button"),plus=document.createElement("button"),num=document.createElement("span");minus.textContent="−";plus.textContent="+";num.textContent=fa(q);minus.setAttribute("aria-label","کاهش "+k);plus.setAttribute("aria-label","افزایش "+k);minus.onclick=()=>{q>1?cart.set(k,q-1):cart.delete(k);draw()};plus.onclick=()=>{cart.set(k,q+1);draw()};controls.append(minus,num,plus);li.append(t,controls);return li}));
+  const msg=["سلام چاشنی طلا، این سفارش را دارم:", ...[...cart].map(([k,q])=>`• ${k} × ${fa(q)}`), `نام: ${$("#name").value}`, `شهر: ${$("#city").value}`].join("\n");const a=$("#send");if(PHONE&&n){a.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;a.setAttribute("aria-disabled","false")}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true")}
 }
-$("#name").oninput=$("#city").oninput=draw;
-$(".cartbar").onclick=()=>$("#cart").showModal();
-$(".close").onclick=()=>$("#cart").close();
-draw();
+$("#name").oninput=$("#city").oninput=draw;$("#search").oninput=filter;
+$(".cartbar").onclick=$(".top-cart").onclick=()=>$("#cart").showModal();$(".close").onclick=$(".close-x").onclick=()=>$("#cart").close();draw();

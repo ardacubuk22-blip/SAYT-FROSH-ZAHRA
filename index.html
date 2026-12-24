@@ -3,53 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>چاشنی طلا | خرید ادویه مرغوب با ارسال به سراسر ایران</title>
-<meta name="description" content="فروش ادویه‌جات مرغوب با ارسال به سراسر ایران. ادویه‌ها را انتخاب کنید و سفارش را در واتساپ بفرستید.">
+<meta name="theme-color" content="#26372a">
+<title>چاشنی طلا | ادویه برای هر سفره</title>
+<meta name="description" content="فروشگاه ادویه چاشنی طلا در اهر؛ انتخاب ادویه، استعلام قیمت و ثبت سفارش از طریق واتساپ.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="announcement">از اهر تا سفرهٔ شما <span aria-hidden="true">✳</span> ارسال به سراسر ایران</div>
 <header class="top">
-  <a class="brand" href="#">چاشنی طلا</a>
-  <nav><a href="#shop">ادویه‌ها</a><a href="#how">خرید و ارسال</a><a href="#contact">تماس</a></nav>
+  <a class="brand" href="#" aria-label="خانه چاشنی طلا"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4C29 14 41 12 41 25c0 10-8 17-17 19C15 42 7 35 7 25S19 14 24 4Z" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M24 13v23m0-8-9-7m9 7 9-7" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>چاشنی <b>طلا</b><small>ادویه و طعم‌دهنده</small></span></a>
+  <nav aria-label="منو"><a href="#shop">فروشگاه</a><a href="#how">راهنمای سفارش</a><a href="#contact">تماس</a></nav>
+  <button class="top-cart" aria-label="سبد سفارش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span>سبد</span><span class="cart-count">۰</span></button>
 </header>
 <main>
-  <section class="hero">
-    <h1>عطر غذا از<br>ادویه‌ی خوب شروع می‌شود</h1>
-    <p>ادویه‌ی مرغوب را انتخاب کنید، ما به هر جای ایران می‌فرستیم.</p>
-    <a class="btn" href="#shop">دیدن ادویه‌ها</a>
-    <div class="sacks" aria-hidden="true"><canvas data-c="#b3231b"></canvas><canvas data-c="#e3a008"></canvas><canvas data-c="#6d7a2c"></canvas></div>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy"><span class="eyebrow">چاشنی طلا · اهر</span><h1 id="hero-title">هر غذا،<br>یک راز <em>خوشمزه.</em></h1><p>از زعفران و ادویه‌های پایه تا ترکیب‌های مخصوص پلو و خورش؛ طعم دلخواهت را پیدا کن و سفارش خودت را مستقیم ثبت کن.</p><a class="btn primary" href="#shop">انتخاب ادویه</a><div class="hero-note"><span class="line"></span> قیمت روز و هزینه ارسال قبل از پرداخت تأیید می‌شود.</div></div>
+    <figure class="hero-photo"><img src="images/hero.webp" alt="رنگ‌های متنوع ادویه در بازار سنتی ایران" fetchpriority="high" width="1200" height="900"><figcaption>عکس بازار ادویه ایران · تصویر مرجع</figcaption></figure>
   </section>
-  <section id="shop">
-    <h2>ادویه‌ها</h2>
-    <div class="filters" role="group" aria-label="دسته‌بندی"></div>
-    <ul class="list"></ul>
+  <section class="service-strip" aria-label="خدمات"><div><span class="stepmark">۰۱</span><b>انتخاب وزن دلخواه</b></div><div><span class="stepmark">۰۲</span><b>استعلام قیمت روز</b></div><div><span class="stepmark">۰۳</span><b>ارسال به سراسر ایران</b></div></section>
+  <section id="shop" class="shop">
+    <div class="section-head"><div><span class="eyebrow">مجموعهٔ ادویه‌ها</span><h2>طعم‌های آشپزخانهٔ شما</h2></div><p>ادویه یا غذای مورد نظرتان را جست‌وجو کنید.</p></div>
+    <div class="shop-tools"><div class="filters" role="group" aria-label="دسته‌بندی"></div><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="مثلاً زعفران، پلو..." aria-label="جستجوی ادویه"></label></div>
+    <p class="photo-note">تصاویر، نمونه‌های واقعی ادویه و کاربرد غذایی هستند؛ عکس اختصاصی بسته‌بندی فروشگاه نیستند.</p>
+    <ul class="list" aria-label="محصولات"></ul><p class="empty-results" hidden>محصولی با این جستجو پیدا نشد.</p>
   </section>
-  <section id="how">
-    <h2>خرید چطور انجام می‌شود؟</h2>
-    <ol>
-      <li><b>انتخاب کنید.</b> ادویه و وزن دلخواه را به سبد اضافه کنید.</li>
-      <li><b>در واتساپ بفرستید.</b> فهرست سفارش آماده است؛ فقط ارسال را بزنید.</li>
-      <li><b>قیمت و پرداخت.</b> مبلغ و هزینه‌ی ارسال را در گفتگو تأیید می‌کنید.</li>
-      <li><b>تحویل.</b> بسته به نشانی شما در هر شهر ایران فرستاده می‌شود.</li>
-    </ol>
-  </section>
+  <section id="how" class="how"><div class="section-head"><div><span class="eyebrow">از انتخاب تا ارسال</span><h2>سفارش در سه قدم</h2></div><p>بدون نیاز به ساخت حساب کاربری</p></div><ol><li><span>۱</span><h3>انتخاب ادویه</h3><p>ادویه و وزن مورد نظرت را به سبد اضافه کن.</p></li><li><span>۲</span><h3>تأیید سفارش</h3><p>فهرست را در واتساپ بفرست؛ قیمت و هزینه ارسال را بپرس.</p></li><li><span>۳</span><h3>دریافت بسته</h3><p>پس از هماهنگی پرداخت و ارسال، بسته به نشانی‌ات فرستاده می‌شود.</p></li></ol></section>
 </main>
-<footer id="contact">
-  <p><strong>چاشنی طلا</strong>، ارسال به سراسر ایران</p>
-  <p>آدرس: اهر، خیابان امام، نرسیده به تقاطع کلانتری، دفتر پیشخوان رستم‌زاده، دکاپست اهر</p>
-  <p>تماس: <a href="tel:+989334949139" dir="ltr">09334949139</a></p>
-  <p><a class="btn" href="https://wa.me/989334949139" target="_blank" rel="noopener">پیام در واتساپ</a></p>
-</footer>
+<footer id="contact"><div class="footer-inner"><div><span class="footer-brand">چاشنی طلا</span><p>ادویه برای هر سفره.</p><a class="btn primary" href="https://wa.me/989334949139" target="_blank" rel="noopener">گفتگو در واتساپ</a></div><div><h3>با ما در ارتباط باشید</h3><p>اهر، خیابان امام، نرسیده به تقاطع کلانتری، دفتر پیشخوان رستم‌زاده، دکاپست اهر</p><p>تلفن: <a href="tel:+989334949139" dir="ltr">09334949139</a></p></div><div><h3>اطلاعات سفارش</h3><p>قیمت و موجودی نهایی در گفتگو تأیید می‌شود.</p><a href="#how">روش سفارش</a><br><a href="photo-credits.html">منابع تصاویر</a></div></div><div class="footer-bottom">چاشنی طلا · فروشگاه ادویه</div></footer>
 <button class="cartbar" hidden></button>
-<dialog id="cart">
-  <h2>سبد سفارش</h2>
-  <ul class="items"></ul>
-  <label>نام<input id="name" autocomplete="name"></label>
-  <label>شهر<input id="city" autocomplete="address-level2"></label>
-  <a class="btn" id="send" target="_blank" rel="noopener">ارسال سفارش در واتساپ</a>
-  <button class="close">بستن</button>
-</dialog>
-<script src="data.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<dialog id="cart" aria-labelledby="cart-title"><div class="dialog-title"><h2 id="cart-title">سبد سفارش</h2><button class="close-x" aria-label="بستن">×</button></div><ul class="items"></ul><p class="cart-empty">هنوز ادویه‌ای انتخاب نکرده‌اید.</p><label>نام<input id="name" autocomplete="name" placeholder="نام شما"></label><label>شهر<input id="city" autocomplete="address-level2" placeholder="شهر مقصد"></label><p class="cart-hint">ارسال این فهرست درخواست سفارش است؛ پرداخت آنلاین انجام نمی‌شود.</p><a class="btn primary" id="send" target="_blank" rel="noopener" aria-disabled="true">ارسال سفارش در واتساپ</a><button class="close">ادامه خرید</button></dialog>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>

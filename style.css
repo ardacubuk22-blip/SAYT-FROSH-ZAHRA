@@ -45,3 +45,8 @@ label{display:block;margin:10px 0}
 input{display:block;width:100%;padding:8px;border:2px solid #d8ccb4;border-radius:10px;background:#fff}
 #send{display:block;text-align:center;margin:14px 0 8px}
 .close{width:100%}
+
+nav{flex-wrap:wrap;gap:8px 16px}
+footer p{margin:8px auto;max-width:620px}
+footer strong{color:var(--saffron)}
+@media(max-width:480px){.top{padding:12px;gap:8px}.brand{white-space:nowrap}nav{font-size:.82rem;gap:6px 10px}}
